@@ -1,11 +1,13 @@
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional
-from . import models, schemas, auth
-from .database import engine, get_db
-from .auth import get_current_user
+
+from app.database import engine, get_db
+from app import models, schemas, auth
+from app.auth import get_current_user
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -21,7 +23,7 @@ app.add_middleware(
 )
 
 @app.post("/token")
-async def login_for_access_token(form_data: OAuth2PasswordBearer = Depends(), db: Session = Depends(get_db)):
+async def login_for_access_token(form_data: OAuth2PasswordRequestForm  = Depends(), db: Session = Depends(get_db)):
     user = auth.authenticate_user(db, form_data.username, form_data.password)
     if not user:
         raise HTTPException(

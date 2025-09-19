@@ -13,7 +13,8 @@ export class AuthService {
     private jwtHelper = new JwtHelperService();
 
     constructor(private http: HttpClient) {
-        this.currentUserSubject = new BehaviorSubject<any>(JSON.parse(localStorage.getItem('currentUser')));
+        const userJson = localStorage.getItem('currentUser');
+        this.currentUserSubject = new BehaviorSubject<any>(userJson ? JSON.parse(userJson) : null);
         this.currentUser = this.currentUserSubject.asObservable();
     }
 
@@ -24,7 +25,7 @@ export class AuthService {
     login(username: string, password: string) {
         const formData = new FormData();
         formData.append('username', username);
-        formData.aooend ('password', password);
+        formData.append('password', password);  // Corregido: aooend -> append
 
         return this.http.post<any>('http://localhost:8000/token', formData)
         .pipe(map(response => {
