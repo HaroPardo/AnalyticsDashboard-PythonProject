@@ -13,7 +13,8 @@ export class AuthGuard implements CanActivate {
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): boolean {
     
-    if (this.authService.isAuthenticated()) {
+    // Usa el método correcto que existe en tu AuthService
+    if (this.authService.isLoggedIn()) {
       return true;
     }
     

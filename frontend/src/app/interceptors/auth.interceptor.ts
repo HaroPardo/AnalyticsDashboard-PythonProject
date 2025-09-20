@@ -1,19 +1,34 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { catchError, throwError } from 'rxjs';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
+  const router = inject(Router);
+
   const token = authService.getToken();
   
   if (token) {
-    const clonedReq = req.clone({
+    req = req.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`
       }
     });
-    return next(clonedReq);
   }
-  
-  return next(req);
+
+  return next(req).pipe(
+    catchError((error) => {
+      console.error('HTTP Error occurred:', error);
+      
+      if (error.status === 401) {
+        authService.logout();
+        router.navigate(['/login']);
+      }
+      // Puedes agregar más manejo de errores específicos aquí
+      
+      return throwError(() => error);
+    })
+  );
 };

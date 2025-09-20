@@ -1,25 +1,29 @@
 import { Component } from '@angular/core';
-import { AuthService } from '../services/auth.service'; // Ruta corregida
+import { AuthService } from '../services/auth.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css'],
-  standalone: false  // ← Asegúrate de que NO sea standalone
+  styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
   username: string = '';
   password: string = '';
   errorMessage: string = '';
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
-  onSubmit(): void {
+  onSubmit() {
     this.authService.login(this.username, this.password).subscribe({
-      next: () => {
-        this.errorMessage = '';
+      next: (response) => {
+        // La redirección se maneja en el AuthService después del login exitoso
       },
-      error: (error: any) => { // Tipo explícito añadido
+      error: (error) => {
         this.errorMessage = 'Error en el login. Verifica tus credenciales.';
         console.error('Login error:', error);
       }
