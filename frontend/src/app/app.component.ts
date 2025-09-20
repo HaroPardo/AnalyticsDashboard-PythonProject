@@ -4,15 +4,11 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
+  template: `
+    <router-outlet></router-outlet>
+  `,
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterOutlet,   // 👈 hace que <router-outlet> sea reconocido
-  ],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  imports: [RouterOutlet]
 })
-export class AppComponent {
-    title = 'DashboardProject';
-}
+export class AppComponent {}
 
