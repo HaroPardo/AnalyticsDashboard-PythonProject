@@ -133,12 +133,3 @@ sql
 CREATE DATABASE analytics_db;
 CREATE USER analytics_user WITH PASSWORD 'password';
 GRANT ALL PRIVILEGES ON DATABASE analytics_db TO analytics_user;
-👤 Test Users
-System includes sample users:
-
-admin / password123
-
-user1 / password123
-
-Open a Pull Request
-
