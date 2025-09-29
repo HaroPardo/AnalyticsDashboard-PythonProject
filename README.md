@@ -140,42 +140,5 @@ admin / password123
 
 user1 / password123
 
-🎯 Key Features
-🔐 Authentication System
-Secure user registration
-
-JWT token login
-
-Frontend route protection
-
-Backend authentication middleware
-
-📊 Analytical Dashboard
-Key metrics summary
-
-Sales charts by category
-
-Date and category filters
-
-Interactive data table
-
-🛡️ Security
-Bcrypt hashed passwords
-
-JWT tokens with expiration
-
-Configured CORS protection
-
-Pydantic data validation
-
-🤝 Contributing
-Fork the project
-
-Create a feature branch (git checkout -b feature/AmazingFeature)
-
-Commit changes (git commit -m 'Add some AmazingFeature')
-
-Push to the branch (git push origin feature/AmazingFeature)
-
 Open a Pull Request
 
