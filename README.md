@@ -1,11 +1,10 @@
-# 📊 Analytics Dashboard
+# 🔐 Authentication System
 
-A complete analytical dashboard system with user authentication, developed with Angular frontend and FastAPI backend.
+A secure user authentication system built with Angular frontend and FastAPI backend.
 
 ## ✨ Features
 
 - **🔐 JWT Authentication** - Secure user registration and login
-- **📈 Interactive Dashboard** - Data visualization and metrics
 - **🎨 Modern UI** - Interface built with Angular Material
 - **🚀 RESTful API** - Scalable backend with FastAPI
 - **🐘 PostgreSQL Database** - Robust data storage
@@ -29,7 +28,7 @@ A complete analytical dashboard system with user authentication, developed with 
 - **Uvicorn** - ASGI server
 
 ## 📁 Project Structure
-DashboardProject/
+AuthenticationSystem/
 ├── 📂 backend/
 │ ├── 📂 app/
 │ │ ├── 🐍 init.py
@@ -63,8 +62,8 @@ text
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/your-username/analytics-dashboard.git
-cd analytics-dashboard
+git clone https://github.com/your-username/authentication-system.git
+cd authentication-system
 2. Backend Setup
 bash
 cd backend
@@ -79,7 +78,7 @@ pip install -r requirements.txt
 
 # Configure PostgreSQL database
 # Edit database.py with your credentials:
-# DATABASE_URL = "postgresql://user:password@localhost:5432/db_name"
+# DATABASE_URL = "postgresql://user:password@localhost:5432/auth_db"
 3. Frontend Setup
 bash
 cd frontend
@@ -111,25 +110,53 @@ POST /register - Register new user
 
 POST /token - Login (get JWT)
 
-Data (Protected)
-GET /sales/summary - Sales summary
-
-GET /sales/by-category - Sales by category
-
-POST /sales/add - Add new sales record
+GET /users/me - Get current user info (protected)
 
 🔧 Development Configuration
 Environment Variables
 Create .env file in backend directory:
 
 env
-DATABASE_URL=postgresql://user:password@localhost:5432/analytics_db
+DATABASE_URL=postgresql://user:password@localhost:5432/auth_db
 SECRET_KEY=your-jwt-secret-key
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 Database Setup
 sql
 -- Execute in PostgreSQL
-CREATE DATABASE analytics_db;
-CREATE USER analytics_user WITH PASSWORD 'password';
-GRANT ALL PRIVILEGES ON DATABASE analytics_db TO analytics_user;
+CREATE DATABASE auth_db;
+CREATE USER auth_user WITH PASSWORD 'password';
+GRANT ALL PRIVILEGES ON DATABASE auth_db TO auth_user;
+
+
+🎯 Key Features
+🔐 Authentication System
+Secure user registration with validation
+
+JWT token-based login
+
+Frontend route protection
+
+Backend authentication middleware
+
+Password hashing with bcrypt
+
+🛡️ Security
+Bcrypt hashed passwords
+
+JWT tokens with expiration
+
+Configured CORS protection
+
+Pydantic data validation
+
+SQL injection prevention with ORM
+
+🔐 Authentication Flow
+Registration - Users create account with username/password
+
+Login - Users receive JWT token upon successful authentication
+
+Protected Routes - Frontend guards protect authenticated routes
+
+API Protection - Backend verifies JWT token for protected endpoints
